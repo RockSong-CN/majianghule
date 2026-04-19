@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>北方推倒胡（无赖子）</title>
+    <link rel="stylesheet" href="./styles.css?v=8" />
+  </head>
+  <body class="theme-paper">
+    <main class="table">
+      <header class="top-bar">
+        <div class="actions">
+          <button id="drawBtn" class="gold-btn" disabled>摸牌</button>
+        </div>
+      </header>
+
+      <section class="status-panel">
+        <div id="roundInfo">准备开始</div>
+        <div id="dealerInfo">当前庄家：你</div>
+        <div id="wallInfo">牌墙：0</div>
+      </section>
+
+      <section class="board-area">
+        <div class="wall wall-top"></div>
+        <div class="wall wall-left"></div>
+        <div class="wall wall-right"></div>
+        <div class="wall wall-bottom"></div>
+        <div class="self-meld-zone">
+          <div class="melds" data-player="0"></div>
+        </div>
+
+        <div class="player-seat seat-top" id="player-2">
+          <div class="seat-meta">
+            <div class="avatar">对</div>
+            <div class="seat-score" id="score-2">100</div>
+            <div class="name">对家</div>
+          </div>
+          <h3>对家（AI）</h3>
+          <div class="melds" data-player="2"></div>
+          <div class="tiles ai-tiles" data-player="2"></div>
+        </div>
+
+        <div class="player-seat seat-left" id="player-1">
+          <div class="seat-meta">
+            <div class="avatar">上</div>
+            <div class="seat-score" id="score-1">100</div>
+            <div class="name">上家</div>
+          </div>
+          <h3>上家（AI）</h3>
+          <div class="melds" data-player="1"></div>
+          <div class="tiles ai-tiles" data-player="1"></div>
+        </div>
+
+        <div class="player-seat seat-right" id="player-3">
+          <div class="seat-meta">
+            <div class="avatar">下</div>
+            <div class="seat-score" id="score-3">100</div>
+            <div class="name">下家</div>
+          </div>
+          <h3>下家（AI）</h3>
+          <div class="melds" data-player="3"></div>
+          <div class="tiles ai-tiles" data-player="3"></div>
+        </div>
+
+        <section class="center">
+          <div class="discard-pool">
+            <div class="discard-lane lane-top" id="discard-2"></div>
+            <div class="discard-middle">
+              <div class="discard-lane lane-left" id="discard-1"></div>
+              <div class="table-core">牌桌</div>
+              <div class="discard-lane lane-right" id="discard-3"></div>
+            </div>
+            <div class="discard-lane lane-bottom" id="discard-0"></div>
+            <div class="floating-discard-holder hidden" id="floatingDiscard"></div>
+          </div>
+          <div class="prompt" id="prompt">点击“新开一场”开始</div>
+        </section>
+        <div class="op-dock">
+          <div class="op-buttons" id="opButtons"></div>
+        </div>
+      </section>
+
+      <section class="self-panel">
+        <div class="self-head">
+          <h3>麻神(你)</h3>
+          <div class="self-actions">
+            <button id="newGameBtn" class="gold-btn primary-btn">新开一场</button>
+            <button id="autoPlayBtn" class="gold-btn">开始托管</button>
+            <button id="soundBtn" class="gold-btn">音效：开</button>
+          </div>
+        </div>
+        <div class="auto-play-status" id="autoPlayStatus">托管：关闭</div>
+        <div class="self-score" id="score-0">100</div>
+        <div class="tiles self-tiles" id="selfTiles"></div>
+      </section>
+
+      <section class="result-modal hidden" id="resultModal">
+        <div class="result-card">
+          <div class="result-head">
+            <h2 id="resultTitle">本局结算</h2>
+            <div class="result-win-tile" id="resultWinTile"></div>
+          </div>
+          <p id="resultDesc"></p>
+          <div class="result-scores" id="resultScores"></div>
+          <button id="resultBtn" class="gold-btn primary-btn">下一局</button>
+        </div>
+      </section>
+
+      <footer class="copyright">
+        北方推倒胡(无赖子)由Cursor&RockSong联合开发。
+      </footer>
+    </main>
+
+    <script src="./script.js?v=36"></script>
+  </body>
+</html>
